@@ -551,3 +551,57 @@
   cursor: not-allowed;
   opacity: 0.86;
 }
+
+/* ===== Cartões alinhados: mesma borda, mesma altura, movimento discreto ===== */
+.painel-aluno .jogos-grid {
+  align-items: stretch;
+  gap: var(--space-6);
+}
+
+.painel-aluno .jogo-card {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.painel-aluno .jogo-card.destaque {
+  border-color: var(--secondary-400);
+  box-shadow: var(--shadow-xl);
+  animation: fadeInUp var(--transition-slow) ease-out both;
+}
+
+.painel-aluno .jogo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2xl);
+}
+
+.painel-aluno .jogo-card:hover::before {
+  height: 6px;
+  opacity: 1;
+}
+
+.painel-aluno .jogo-card:active {
+  transform: translateY(-2px);
+}
+
+.painel-aluno .jogo-card .jogo-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.painel-aluno .jogo-card .jogo-footer {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel-aluno .jogo-card,
+  .painel-aluno .jogo-card:hover,
+  .painel-aluno .jogo-card:active {
+    transform: none;
+    animation: none;
+  }
+}

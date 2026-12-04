@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neuroplay-v5';
+const CACHE_NAME = 'neuroplay-v6';
 const APP_ROOT = new URL('./', self.location).pathname;
 const SHELL_FILES = [
   APP_ROOT,
@@ -35,17 +35,16 @@ self.addEventListener('fetch', (event) => {
 
   const isNavigation = event.request.mode === 'navigate';
 
+  // Rede primeiro. No GitHub Pages, rotas como /educador chegam como 404.html
+  // (status 404), que já é o app atualizado: nunca trocar essa resposta por uma
+  // cópia antiga do cache, que pode apontar para arquivos de um deploy anterior.
+  // O cache só é usado sem conexão.
   event.respondWith(
     fetch(event.request)
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return response;
-        }
-
-        if (isNavigation) {
-          return caches.match(`${APP_ROOT}index.html`).then((shell) => shell || response);
         }
         return response;
       })

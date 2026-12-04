@@ -290,7 +290,7 @@ function PainelEducador({ user, onLogout }) {
                   <div className="stat-card card-purple"><div className="stat-icon">👥</div><div className="stat-info"><h3>Estudantes</h3><div className="stat-value">{statsGerais.totalAlunos}</div><p className="stat-label">perfis ativos</p></div></div>
                   <div className="stat-card card-blue"><div className="stat-icon">✅</div><div className="stat-info"><h3>Com sessões</h3><div className="stat-value">{statsGerais.alunosAtivos}</div><p className="stat-label">com atividade registrada</p></div></div>
                   <div className="stat-card card-green"><div className="stat-icon">🏆</div><div className="stat-info"><h3>Pontuação agregada</h3><div className="stat-value">{statsGerais.totalPontos.toLocaleString('pt-BR')}</div><p className="stat-label">somatório descritivo</p></div></div>
-                  <div className="stat-card card-orange"><div className="stat-icon">📊</div><div className="stat-info"><h3>Média por estudante</h3><div className="stat-value">{statsGerais.mediaPontos}</div><p className="stat-label">sem classificação clínica</p></div></div>
+                  <div className="stat-card card-orange"><div className="stat-icon">📊</div><div className="stat-info"><h3>Média por estudante</h3><div className="stat-value">{statsGerais.mediaPontos.toLocaleString('pt-BR')}</div><p className="stat-label">sem classificação clínica</p></div></div>
                 </div>
                 {alunos.length ? <div className="charts-grid">
                   <div className="chart-card"><h3>Pontuação por estudante</h3><ResponsiveContainer width="100%" height={300}><BarChart data={alunos.slice(0, 10)}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" /><XAxis dataKey="nome" /><YAxis /><Tooltip /><Bar dataKey="pontos_totais" fill="#3f6fb5" radius={[8, 8, 0, 0]} /></BarChart></ResponsiveContainer></div>
@@ -304,7 +304,26 @@ function PainelEducador({ user, onLogout }) {
         {activeTab === 'alunos' && (
           <div className="alunos-content">
             <div className="page-header"><div><h1>Estudantes</h1><p>Perfis pseudonimizados da organização. O consentimento é obrigatório antes do gameplay.</p></div><button type="button" className="btn-primary" onClick={() => setShowAddAluno(true)}><span aria-hidden="true">➕</span> Adicionar perfil</button></div>
-            {isLoading ? <div className="empty-state" role="status">Carregando perfis…</div> : alunos.length ? <div className="alunos-grid">{alunos.map((aluno) => <button type="button" key={aluno.id} className="aluno-card" onClick={() => carregarProgresso(aluno)} aria-label={`Ver relatório de ${aluno.nome}`}><div className="aluno-card-header"><div className="aluno-avatar-large" aria-hidden="true">{(aluno.apelido || aluno.nome || '?').charAt(0).toUpperCase()}</div><div className={`nivel-badge nivel-${aluno.nivel}`}>{aluno.consentimento_ativo ? 'Consentido' : 'Consentimento pendente'}</div></div><div className="aluno-card-body"><h3>{aluno.apelido || aluno.nome}</h3><p className="aluno-idade">Código: {aluno.codigo}</p><div className="aluno-stats"><div className="aluno-stat"><span className="stat-icon">🏆</span><span>{aluno.pontos_totais || 0} pts</span></div><div className="aluno-stat"><span className="stat-icon">📅</span><span>{aluno.ultima_atividade ? new Date(aluno.ultima_atividade).toLocaleDateString('pt-BR') : 'Sem sessões'}</span></div></div></div><div className="aluno-card-footer"><span className="btn-view">Ver relatório →</span><span className="btn-view" onClick={(event) => { event.stopPropagation(); navigate(`/aluno?student_id=${aluno.id}`); }}>Abrir jogos</span></div></button>)}</div> : <div className="empty-state"><div className="empty-icon">🧒</div><h2>Nenhum estudante ainda</h2><p>Adicione um perfil usando apenas o identificador necessário para a atividade pedagógica.</p></div>}
+            {isLoading ? <div className="empty-state" role="status">Carregando perfis…</div> : alunos.length ? <div className="alunos-grid">{alunos.map((aluno) => (
+              <article key={aluno.id} className="aluno-card">
+                <div className="aluno-card-header">
+                  <div className="aluno-avatar-large" aria-hidden="true">{(aluno.apelido || aluno.nome || '?').charAt(0).toUpperCase()}</div>
+                  <span className={`consent-badge ${aluno.consentimento_ativo ? 'is-ok' : 'is-pending'}`}>{aluno.consentimento_ativo ? 'Consentido' : 'Consentimento pendente'}</span>
+                </div>
+                <div className="aluno-card-body">
+                  <h3>{aluno.apelido || aluno.nome}</h3>
+                  <p className="aluno-idade">Código: {aluno.codigo}</p>
+                  <div className="aluno-stats">
+                    <div className="aluno-stat"><span className="aluno-stat-icon" aria-hidden="true">🏆</span><span>{Number(aluno.pontos_totais || 0).toLocaleString('pt-BR')} pts</span></div>
+                    <div className="aluno-stat"><span className="aluno-stat-icon" aria-hidden="true">📅</span><span>{aluno.ultima_atividade ? new Date(aluno.ultima_atividade).toLocaleDateString('pt-BR') : 'Sem sessões'}</span></div>
+                  </div>
+                </div>
+                <div className="aluno-card-footer">
+                  <button type="button" className="btn-view" onClick={() => carregarProgresso(aluno)} aria-label={`Ver relatório de ${aluno.apelido || aluno.nome}`}>Ver relatório →</button>
+                  <button type="button" className="btn-view btn-view-secondary" onClick={() => navigate(`/aluno?student_id=${aluno.id}`)} aria-label={`Abrir jogos de ${aluno.apelido || aluno.nome}`}>Abrir jogos</button>
+                </div>
+              </article>
+            ))}</div> : <div className="empty-state"><div className="empty-icon">🧒</div><h2>Nenhum estudante ainda</h2><p>Adicione um perfil usando apenas o identificador necessário para a atividade pedagógica.</p></div>}
           </div>
         )}
 
@@ -346,8 +365,8 @@ function PainelEducador({ user, onLogout }) {
                     <ResponsiveContainer width="100%" height={300}>
                       <LineChart data={serieTaxas}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="numero" label={{ value: 'Sessão', position: 'insideBottom', offset: -4 }} />
-                        <YAxis domain={[0, 100]} />
+                        <XAxis dataKey="numero" tickFormatter={(numero) => `S${numero}`} />
+                        <YAxis domain={[0, 105]} ticks={[0, 25, 50, 75, 100]} allowDataOverflow={false} />
                         <Tooltip labelFormatter={(numero) => { const item = progressoFiltrado.find((sessao) => sessao.numero === numero); return item ? `Sessão ${numero} · ${item.jogo} · ${item.dataHora}` : `Sessão ${numero}`; }} />
                         {atividadesNoGrafico.length > 1 && <Legend />}
                         {atividadesNoGrafico.map((slug, indice) => <Line key={slug} type="monotone" dataKey={slug} name={nomeDaAtividade(slug)} stroke={CORES_SERIES[indice % CORES_SERIES.length]} strokeWidth={3} connectNulls isAnimationActive={false} />)}
@@ -359,7 +378,7 @@ function PainelEducador({ user, onLogout }) {
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={progressoFiltrado}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="numero" />
+                        <XAxis dataKey="numero" tickFormatter={(numero) => `S${numero}`} />
                         <YAxis allowDecimals={false} />
                         <Tooltip labelFormatter={(numero) => { const item = progressoFiltrado.find((sessao) => sessao.numero === numero); return item ? `Sessão ${numero} · ${item.jogo}` : `Sessão ${numero}`; }} />
                         <Legend />

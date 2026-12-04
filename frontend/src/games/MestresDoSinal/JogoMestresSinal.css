@@ -419,3 +419,24 @@
   color: var(--game-yellow);
   font-weight: 600;
 }
+
+/* ===== Cabe inteiro na tela (inclusive notebooks de 720 px de altura) ===== */
+.jogo-container .sinal {
+  width: clamp(150px, 34vh, 300px);
+  height: clamp(150px, 34vh, 300px);
+  margin-bottom: clamp(12px, 3vh, 40px);
+}
+
+.jogo-container .stats {
+  margin-top: clamp(12px, 3vh, 40px);
+}
+
+.jogo-container .btn-acao {
+  padding: clamp(10px, 2vh, 20px) var(--space-16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jogo-container .sinal {
+    animation: none;
+  }
+}

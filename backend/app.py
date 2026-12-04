@@ -1090,7 +1090,7 @@ def health_check():
 
 @app.get("/api/v1/health")
 def api_health_check():
-    return jsonify({"status": "healthy", "version": "3.2.0", "api": "v1", "environment": APP_ENV}), 200
+    return jsonify({"status": "healthy", "version": "3.2.1", "api": "v1", "environment": APP_ENV}), 200
 
 
 @app.cli.command("init-db")

@@ -393,28 +393,9 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.painel-educador .nivel-badge {
-  padding: 0.375rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: capitalize;
-}
 
-.painel-educador .nivel-iniciante {
-  background: #3f8a5c;
-  color: white;
-}
 
-.painel-educador .nivel-intermediario {
-  background: #4299e1;
-  color: white;
-}
 
-.painel-educador .nivel-avancado {
-  background: #ed8936;
-  color: white;
-}
 
 .painel-educador .aluno-card-body {
   padding: 1.5rem;
@@ -960,4 +941,100 @@
 .painel-educador .recharts-default-tooltip {
   max-width: min(320px, 70vw);
   white-space: normal !important;
+}
+
+/* ===== Cartão do estudante (layout estável em qualquer largura) ===== */
+.painel-educador .aluno-card {
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  transition: box-shadow 0.2s;
+}
+
+.painel-educador .aluno-card:hover {
+  transform: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.painel-educador .aluno-card-header {
+  align-items: center;
+  gap: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.painel-educador .aluno-avatar-large {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-700);
+}
+
+.painel-educador .consent-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.painel-educador .consent-badge.is-ok {
+  background: #e6f4ea;
+  color: #2f6b45;
+}
+
+.painel-educador .consent-badge.is-pending {
+  background: #fdf3dc;
+  color: #7a5a12;
+}
+
+.painel-educador .aluno-card-body {
+  flex: 1 1 auto;
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.painel-educador .aluno-stats {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.painel-educador .aluno-stat-icon {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.painel-educador .aluno-card-footer {
+  display: flex;
+  gap: 8px;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.painel-educador .aluno-card-footer .btn-view {
+  flex: 1 1 0;
+  width: auto;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: 600;
+}
+
+.painel-educador .aluno-card-footer .btn-view-secondary {
+  background: var(--primary-500);
+  border-color: var(--primary-500);
+  color: #fff;
+}
+
+.painel-educador .aluno-card-footer .btn-view-secondary:hover {
+  background: var(--primary-700);
+  border-color: var(--primary-700);
+}
+
+.painel-educador .alunos-grid {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.painel-educador .aluno-card-footer .btn-view {
+  min-width: 0;
 }

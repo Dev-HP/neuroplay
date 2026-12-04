@@ -390,3 +390,55 @@
   display: inline-block;
   min-height: 24px;
 }
+
+/* ===== Computador: duas colunas (apresentação | acesso), cabe em telas de 720 px ===== */
+@media (min-width: 900px) {
+  .login-container .login-card {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-10);
+    align-items: start;
+    padding: var(--space-10);
+  }
+
+  .login-container .login-card > .login-header {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    align-self: center;
+    margin-bottom: 0;
+    padding-right: var(--space-10);
+    border-right: 1px solid var(--gray-200);
+  }
+
+  .login-container .login-card > :not(.login-header) {
+    grid-column: 2;
+  }
+
+  .login-container .login-card > .demo-notice {
+    margin-top: 0;
+  }
+}
+
+/* Telas baixas (notebooks de 720–800 px): menos espaço vertical */
+@media (max-height: 820px) {
+  .login-container {
+    padding: var(--space-4);
+  }
+
+  .login-container .login-card {
+    padding: var(--space-8);
+  }
+
+  .login-container .login-header h1 {
+    font-size: 2rem;
+  }
+
+  .login-container .login-form {
+    gap: var(--space-3);
+  }
+
+  .login-container .form-group input {
+    padding: var(--space-3) var(--space-4);
+  }
+}

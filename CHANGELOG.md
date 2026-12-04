@@ -5,6 +5,16 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [3.2.1] - 2026-12-03
+
+### Corrigido
+- Painel do educador: cartão do aluno tinha um botão dentro de outro e os botões passavam da borda; agora tem "Ver relatório" e "Abrir jogos" lado a lado, dentro do cartão.
+- Gráficos do relatório: legenda sobre o rótulo do eixo; eixo X com S1, S2… e eixo Y com folga até 100%.
+- Login cortado em telas de notebook (1280×720): layout em duas colunas a partir de 900 px e versão compacta em telas baixas.
+- Painel do aluno: cartões de atividade desalinhados (borda só no destaque, salto e brilho no hover).
+- Mestres do Sinal: placar cortado em telas baixas; sinal e botões se ajustam à altura.
+- Service worker: depois de um deploy, uma rota inexistente podia abrir a página em branco com o `index.html` antigo do cache. Agora busca a rede primeiro e usa o cache só sem conexão (`neuroplay-v6`).
+
 ## [3.2.0] - 2026-11-24
 
 ### Alterado
